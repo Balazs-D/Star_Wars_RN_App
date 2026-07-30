@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "dependencies": {
     "@expo/ui": "~57.0.8",
+    "@react-native-vector-icons/ionicons": "^13.1.2",
     "expo": "~57.0.9",
     "expo-constants": "~57.0.8",
     "expo-device": "~57.0.1",
@@ -29,12 +30,12 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
-    "typescript": "~6.0.3",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~57.0.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
-    "eslint-plugin-testing-library": "^7.15.4"
+    "eslint-plugin-testing-library": "^7.15.4",
+    "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
