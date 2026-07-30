@@ -3,12 +3,14 @@ import { StatusBar } from "expo-status-bar";
 import { ComponentType, ReactNode } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColorScheme, View } from "react-native";
+import { ThemeProvider } from '@/core/presentation/theme/ThemeProvider';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   const providers: ComponentType<{ children: ReactNode }>[] = [
     SafeAreaProvider,
+    ThemeProvider
   ];
 
   const layoutContent = (
