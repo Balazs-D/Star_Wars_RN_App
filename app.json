@@ -4,12 +4,12 @@
     "slug": "Star_Wars_RN_App",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+
+    "icon": "./assets/images/sw.png",
+
     "scheme": "starwarsrnapp",
     "userInterfaceStyle": "automatic",
-    "ios": {
-      "icon": "./assets/expo.icon"
-    },
+
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -19,25 +19,27 @@
       },
       "predictiveBackGestureEnabled": false
     },
+
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/sw.png"
     },
+
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#000",
+          "backgroundColor": "#000000",
           "image": "./assets/images/sw.png",
           "imageWidth": 76
         }
       ],
       "@react-native-vector-icons/ionicons",
       "expo-font",
-      "expo-localization",
-      "expo-image"
+      "expo-localization"
     ],
+
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
