@@ -15,7 +15,9 @@ module.exports = defineConfig([
     ],
   },
 
-  // Enforce usage of core hook wrapper for TanStack Query
+  // Enforce usage of core hook wrapper for:
+  // - TanStack Query
+  // - react-i18next
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     rules: {
@@ -25,6 +27,10 @@ module.exports = defineConfig([
           paths: [
             {
               name: "@tanstack/react-query",
+              message: "Import from '@/core' instead.",
+            },
+            {
+              name: "react-i18next",
               message: "Import from '@/core' instead.",
             },
           ],

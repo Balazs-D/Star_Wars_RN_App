@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { BaseHeadline } from "@/core/presentation/components/atoms/BaseHeadline/BaseHeadline";
 import { BasePressable } from "@/core/presentation/components/atoms/BasePressable/BasePressable";
 import { BaseText } from "@/core/presentation/components/atoms/BaseText/BaseText";
+import { useAppTranslation } from "@/core/presentation/hooks/useAppTranslation";
 import { makeStyle } from "@/core/presentation/style/makeStyle";
 import { useTheme } from "@/core/presentation/theme/ThemeProvider";
 
@@ -14,29 +15,33 @@ type ErrorViewProps = {
 
 export const ErrorView = ({
   accessibilityLabel,
-  message = "Ein Fehler ist aufgetreten",
-  buttonLabel = "Zur Startseite",
+  message,
+  buttonLabel,
 }: ErrorViewProps) => {
   const styles = useStyles();
   const theme = useTheme();
+  const { t } = useAppTranslation();
+
+  const resolvedMessage = message ?? t(($) => $.errors.generic.title);
+  const resolvedButtonLabel = buttonLabel ?? t(($) => $.errors.generic.action);
 
   return (
     <View style={styles.container}>
       <BaseHeadline centered variant="h2">
-        {message}
+        {resolvedMessage}
       </BaseHeadline>
 
       <BaseText centered style={styles.text}>
-        Bitte versuche es erneut oder gehe zurück zur Startseite.
+        {t(($) => $.errors.generic.description)}
       </BaseText>
 
       <BasePressable
-        accessibilityLabel={accessibilityLabel ?? buttonLabel}
+        accessibilityLabel={accessibilityLabel ?? resolvedButtonLabel}
         onPress={() => router.replace("/start")}
       >
         <View style={[styles.button, { borderColor: theme.colors.secondary }]}>
           <BaseText variant="copySBold" style={styles.buttonText}>
-            {buttonLabel}
+            {resolvedButtonLabel}
           </BaseText>
         </View>
       </BasePressable>

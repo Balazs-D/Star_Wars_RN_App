@@ -3,7 +3,9 @@ import { StatusBar } from "expo-status-bar";
 import { ComponentType, ReactNode } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColorScheme, View } from "react-native";
+import i18n from "@/core/infrastructure/i18n/i18n";
 import { ThemeProvider } from "@/core/presentation/theme/ThemeProvider";
+import { I18nProvider } from "@/core/presentation/providers/I18nProvider";
 import { QueryProvider } from "@/core/presentation/providers/QueryProvider";
 
 export default function RootLayout() {
@@ -11,6 +13,7 @@ export default function RootLayout() {
 
   const providers: ComponentType<{ children: ReactNode }>[] = [
     SafeAreaProvider,
+    I18nProvider,
     ThemeProvider,
     QueryProvider,
   ];
@@ -22,7 +25,7 @@ export default function RootLayout() {
           name="(tabs)"
           options={{
             headerShown: false,
-            title: "Start Page",
+            title: i18n.t(($) => $.navigation.startPage),
           }}
         />
       </Stack>
