@@ -1,8 +1,9 @@
 import { useGetCategories } from "@/features/Categories/infrastructure/hooks/useGetCategories";
+import { CategoryKey } from "@/core/infrastructure/api/types";
 import { mapCategoriesToList } from "@/features/Categories/domain/mapCategoriesToList";
 
 export type CategoryListItem = {
-  name: string;
+  name: CategoryKey;
   path: string;
 };
 
