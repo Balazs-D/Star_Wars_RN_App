@@ -7,7 +7,6 @@ interface BaseTextProps extends TextProps {
   variant?: TextStyleKey;
   children: React.ReactNode;
   invertedColor?: boolean;
-  spaceAfter?: boolean;
   centered?: boolean;
 }
 
@@ -21,12 +20,11 @@ export const BaseText = ({
   children,
   style,
   invertedColor,
-  spaceAfter,
   centered = false,
   accessibilityLabel,
   ...rest
 }: BaseTextProps) => {
-  const styles = useStyles({ invertedColor, spaceAfter });
+  const styles = useStyles();
   return (
     <Text
       style={[
@@ -46,14 +44,10 @@ export const BaseText = ({
   );
 };
 
-const useStyles = makeStyle<
-  TextStyles,
-  { invertedColor?: boolean; spaceAfter?: boolean }
->((theme) => ({
+const useStyles = makeStyle<TextStyles>((theme) => ({
   copyS: {
     ...theme.typographyStyle.copyS,
     color: theme.colors.primary,
-    paddingBottom: theme.spacing.m,
   },
   copySBold: {
     ...theme.typographyStyle.copySBold,

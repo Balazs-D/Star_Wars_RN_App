@@ -19,13 +19,11 @@ export const typographyStyle = {
     fontFamily: "HelveticaNeue-Bold",
     fontSize: fontSize.xxl,
     lineHeight: lineHeight.xxl,
-    fontWeight: "bold",
   },
   h2: {
     fontFamily: "HelveticaNeue-Bold",
     fontSize: fontSize.lg,
     lineHeight: lineHeight.lg,
-    fontWeight: "bold",
   },
   h3: {
     fontFamily: "HelveticaNeue-Bold",
@@ -39,7 +37,7 @@ export const typographyStyle = {
     lineHeight: lineHeight.md,
   },
   copySBold: {
-    fontFamily: "HelveticaNeue",
+    fontFamily: "HelveticaNeue-Bold",
     fontSize: fontSize.sm,
     lineHeight: lineHeight.md,
   },

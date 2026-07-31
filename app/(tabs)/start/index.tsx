@@ -1,5 +1,5 @@
-import { CategoryScreen } from "@/features/ContentLists/presentation/screens/CategoryScreen";
+import { CategoriesScreen } from "@/features/Categories/presentation/screens/Categories/CategoriesScreen";
 
 export default function StartPage() {
-  return <CategoryScreen />;
+  return <CategoriesScreen />;
 }
