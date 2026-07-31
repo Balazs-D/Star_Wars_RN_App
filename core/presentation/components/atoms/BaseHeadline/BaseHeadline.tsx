@@ -1,13 +1,12 @@
 import { ComponentRef, ReactNode, Ref } from "react";
 import { Text, TextProps, TextStyle } from "react-native";
 import { makeStyle } from "@/core/presentation/style/makeStyle";
-import { spacing } from "@/core/presentation/theme/tokens/primitives/spacing";
 import { HeadlineStyleKey, Theme } from "@/core/presentation/theme/types";
 
 export type BaseHeadlineStyles = {
   base: TextStyle;
-  margined: TextStyle;
   centered: TextStyle;
+  margined: TextStyle;
 } & Record<HeadlineStyleKey, TextStyle>;
 
 interface BaseHeadlineProps extends TextProps {
@@ -15,6 +14,7 @@ interface BaseHeadlineProps extends TextProps {
   variant?: HeadlineStyleKey;
   ref?: Ref<BaseHeadlineRef>;
   centered?: boolean;
+  noMargin?: boolean;
 }
 
 type BaseHeadlineRef = ComponentRef<typeof Text>;
@@ -24,6 +24,7 @@ export const BaseHeadline = ({
   children,
   style,
   ref,
+  noMargin,
   centered = false,
   ...rest
 }: BaseHeadlineProps) => {
@@ -39,6 +40,7 @@ export const BaseHeadline = ({
         styles.base,
         centered ? styles.centered : null,
         styles[variant],
+        noMargin ? undefined : styles.margined,
         style,
       ]}
     >
@@ -54,24 +56,21 @@ const useStyles = makeStyle<BaseHeadlineStyles>((theme: Theme) => ({
     ...theme.typographyStyle.h1,
     color: theme.colors.primary,
   },
-
   h2: {
     ...theme.typographyStyle.h2,
     color: theme.colors.primary,
   },
-
   h3: {
     ...theme.typographyStyle.h3,
     color: theme.colors.primary,
   },
-
   base: {
     color: theme.colors.primary,
   },
-  margined: {
-    marginVertical: spacing.m,
-  },
   centered: {
     textAlign: "center",
+  },
+  margined: {
+    marginVertical: theme.spacing.l,
   },
 }));

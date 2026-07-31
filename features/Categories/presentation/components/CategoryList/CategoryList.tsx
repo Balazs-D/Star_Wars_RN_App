@@ -13,9 +13,7 @@ export const CategoryList = ({ data }: CategoryListProps) => {
     <FlatList
       data={data}
       keyExtractor={(item) => item.name}
-      renderItem={({ item }) => (
-        <CategoryItem name={item.name} path={item.path} />
-      )}
+      renderItem={({ item }) => <CategoryItem name={item.name} />}
       contentContainerStyle={styles.list}
     />
   );

@@ -2,17 +2,24 @@ import { BasePressable } from "@/core/presentation/components/atoms/BasePressabl
 import { BaseText } from "@/core/presentation/components/atoms/BaseText/BaseText";
 import { View } from "react-native";
 import { makeStyle } from "@/core/presentation/style/makeStyle";
+import { router } from "expo-router";
 
 interface CategoryItemProps {
   name: string;
-  path: string;
 }
 
-export const CategoryItem = ({ name, path }: CategoryItemProps) => {
+export const CategoryItem = ({ name }: CategoryItemProps) => {
   const styles = useStyle();
 
   return (
-    <BasePressable>
+    <BasePressable
+      onPress={() =>
+        router.push({
+          pathname: "/start/[category]",
+          params: { category: name },
+        })
+      }
+    >
       <View style={styles.container}>
         <BaseText style={styles.text} variant="copySBold">
           {name.toUpperCase()}
