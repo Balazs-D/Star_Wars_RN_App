@@ -7,9 +7,12 @@ export type SwapiRoot = {
   starships: string;
 };
 
-export type SwapiListResponse<T> = {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
+// Shared minimal shape for list views: use this instead of the full SWAPI
+// response/entity types since we only need a display label and a stable key.
+export type SwapiListItem = {
+  name?: string;
+  title?: string;
+  url?: string;
 };
+
+export type CategoryKey = keyof SwapiRoot;

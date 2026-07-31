@@ -1,10 +1,8 @@
 import { SwapiRoot } from "./types";
-
-const BASE_URL = "https://swapi.dev/api";
-const SWAPI_INFO_ROOT = "https://swapi.info/api/";
+import { apiConfig } from "@/core/infrastructure/config";
 
 export async function swapiGet<T>(path: string): Promise<T> {
-  const response = await fetch(`${BASE_URL}${path}`);
+  const response = await fetch(`${apiConfig.SWAPI_BASE_URL}${path}`);
 
   if (!response.ok) {
     throw new Error(
@@ -16,7 +14,7 @@ export async function swapiGet<T>(path: string): Promise<T> {
 }
 
 export async function getSwapiCategories(): Promise<SwapiRoot> {
-  const response = await fetch(SWAPI_INFO_ROOT);
+  const response = await fetch(apiConfig.SWAPI_BASE_URL);
 
   if (!response.ok) {
     throw new Error(
