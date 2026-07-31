@@ -3,7 +3,7 @@ import { BaseContainer } from "@/core/presentation/components/templates/BaseCont
 import { ErrorView } from "@/core/presentation/components/atoms/ErrorView/ErrorView";
 import { LoadingView } from "@/core/presentation/components/atoms/LoadingView/LoadingView";
 import { useAppTranslation } from "@/core/presentation/hooks/useAppTranslation";
-import { CategoryList } from "@/features/Categories/presentation/components/CategoryList/CategoryList";
+import { Categories } from "@/features/Categories/presentation/components/Categories/Categories";
 import { useCategoriesScreenViewModel } from "@/features/Categories/presentation/screens/Categories/useCategoriesScreenViewModel";
 
 export const CategoriesScreen = () => {
@@ -23,7 +23,7 @@ export const CategoriesScreen = () => {
   return (
     <BasePage edges={["top"]}>
       <BaseContainer>
-        <CategoryList data={data} />
+        <Categories data={data} />
       </BaseContainer>
     </BasePage>
   );

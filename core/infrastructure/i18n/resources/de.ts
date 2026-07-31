@@ -20,6 +20,7 @@ export const de = {
     totalResults: "Gesamte Ergebnisse: {{count}}",
     loadingAccessibility: "{{category}} Ansicht wird geladen",
     listLoadingAccessibility: "Kategorien werden geladen",
+    accessibleButtonLabel: "{{category}} Ansicht öffnen",
     labels: {
       films: "Filme",
       people: "Charaktere",
@@ -30,4 +31,3 @@ export const de = {
     },
   },
 } as const;
-

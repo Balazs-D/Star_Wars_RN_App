@@ -7,7 +7,7 @@ interface CategoryListProps {
   data: CategoryListItem[];
 }
 
-export const CategoryList = ({ data }: CategoryListProps) => {
+export const Categories = ({ data }: CategoryListProps) => {
   const styles = useStyle();
   return (
     <FlatList

@@ -24,6 +24,9 @@ export const CategoryItem = ({ name }: CategoryItemProps) => {
           params: { category: name },
         })
       }
+      accessibilityLabel={t(($) => $.categories.accessibleButtonLabel, {
+        category: translatedLabel,
+      })}
     >
       <View style={styles.container}>
         <BaseText style={styles.text} variant="copySBold">

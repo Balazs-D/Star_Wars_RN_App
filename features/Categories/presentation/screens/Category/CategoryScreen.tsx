@@ -5,7 +5,7 @@ import { LoadingView } from "@/core/presentation/components/atoms/LoadingView/Lo
 import { ErrorView } from "@/core/presentation/components/atoms/ErrorView/ErrorView";
 import { useAppTranslation } from "@/core/presentation/hooks/useAppTranslation";
 import { Stack } from "expo-router";
-import { CategoryItemsList } from "@/features/Categories/presentation/components/CategoryItemsList/CategoryItemsList";
+import { CategoryItems } from "@/features/Categories/presentation/components/CategoryItems/CategoryItems";
 import { BaseContainer } from "@/core/presentation/components/templates/BaseContainer/BaseContainer";
 
 interface CategoryScreenProps {
@@ -39,7 +39,7 @@ export const CategoryScreen = ({ category }: CategoryScreenProps) => {
       />
       <BasePage edges={[]}>
         <BaseContainer>
-          <CategoryItemsList data={data ?? []} title={category} />
+          <CategoryItems data={data ?? []} title={category} />
         </BaseContainer>
       </BasePage>
     </>
@@ -65,4 +65,3 @@ function getCategoryLabel(
       return t(($) => $.categories.labels.starships);
   }
 }
-

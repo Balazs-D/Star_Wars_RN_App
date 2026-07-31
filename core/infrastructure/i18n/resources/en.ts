@@ -20,6 +20,8 @@ export const en = {
     totalResults: "Total Results: {{count}}",
     loadingAccessibility: "{{category}} view is loading",
     listLoadingAccessibility: "Categories are loading",
+    accessibleButtonLabel: "Go to {{category}} screen ",
+
     labels: {
       films: "Films",
       people: "People",
@@ -30,4 +32,3 @@ export const en = {
     },
   },
 } as const;
-

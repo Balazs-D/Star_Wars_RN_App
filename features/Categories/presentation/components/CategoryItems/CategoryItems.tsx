@@ -12,7 +12,7 @@ interface CategoryItemsListProps {
   title: CategoryKey;
 }
 
-export function CategoryItemsList({ data, title }: CategoryItemsListProps) {
+export function CategoryItems({ data, title }: CategoryItemsListProps) {
   const styles = useStyles();
   const { t } = useAppTranslation();
   const translatedTitle = getCategoryLabel(title, t);
