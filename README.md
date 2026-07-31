@@ -48,7 +48,7 @@ This decision was made to ensure stable API access and efficient delivery within
 - ca. 1h - Dynamic category API layer, hook, domain helper functions, and category items UI.
 - ca. 30m - `QueryStateBoundary` implementation.
 - ca. 30m - i18n implementation and refactoring.
-- ca. 1h - Final testing, cleanup, and documentation.
+- ca. 1h - Final testing, cleanup, SDK downgrade and documentation.
 
 ## How To Use
 
@@ -80,6 +80,18 @@ This decision was made to ensure stable API access and efficient delivery within
 - Localization via i18next.
 - Import rules and linting via `eslint-config` package.
 - Accessibility optimizations for WCAG 2.1.
+
+## Main Libraries Used (not fully exhaustive)
+
+- Expo SDK 54 – used for the React Native application setup and Expo Go compatibility on Android.
+- Expo Router – file-based routing and navigation.
+- React Native 0.81 – core mobile application framework.
+- React 19.1 – UI rendering and component model.
+- TanStack Query – server-state management, caching, and asynchronous data fetching.
+- i18next + react-i18next – internationalization and translated UI content.
+- ESLint + Prettier – code quality and consistent formatting.
+
+The project currently uses Expo SDK 54 because the Expo Go version used for Android testing is not compatible with the SDK 57 setup used during development.
 
 ## Possible Improvements
 - Unit Tests
