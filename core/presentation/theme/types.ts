@@ -16,4 +16,4 @@ export type Theme = {
 
 export type TypographyStyleKey = keyof typeof typographyStyle;
 export type TextStyleKey = Exclude<TypographyStyleKey, "h1" | "h2" | "h3">;
-export type HeadlineStyleKey = Extract<TypographyStyleKey, "h1" | "h2">;
+export type HeadlineStyleKey = Extract<TypographyStyleKey, "h1" | "h2" | "h3">;

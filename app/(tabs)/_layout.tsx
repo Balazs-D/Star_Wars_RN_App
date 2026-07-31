@@ -19,7 +19,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="instructions"
+        name="readme"
         options={{
           title: t(($) => $.common.instructions),
           headerShown: false,

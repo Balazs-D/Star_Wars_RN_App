@@ -1,56 +1,95 @@
-# Welcome to your Expo app 👋
+# SWAPI API Showcase App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This app demonstrates clean architecture, typed API integration, and reusable UI patterns in an Expo + React Native project.
 
-## Get started
+## Quick Start
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Install dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Start the project:
 
-### Other setup steps
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+3. Open the app on iOS, Android, or web from the Expo CLI menu.
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+## Task Summary
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+This project is a pragmatic Star Wars themed React Native app built as a technical showcase within a 4–8 hour timebox.  
+The app connects to a Star Wars API, fetches category and entity data, and presents it in a simple, clean UI with minimal design overhead, as requested.
 
-## Join the community
+The implementation focuses on:
+- clear architecture and maintainable code structure,
+- reliable data fetching and state handling,
+- reusable UI components,
+- and sensible trade-offs aligned with the limited time budget.
 
-Join our community of developers creating universal apps.
+Where scope decisions were necessary, priority was given to core functionality, code quality, and developer experience over visual polish.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## API Decision
+
+The original recommendation was to use `https://swapi.dev/` or `https://swapi.py4e.com/api`.  
+I chose to use `https://swapi.info/` instead, because `swapi.dev` was not reliably available during implementation, and `swapi.py4e.com/api` provided a weaker developer experience (less clear documentation and less practical usability for this project).
+
+This decision was made to ensure stable API access and efficient delivery within the given time constraints.
+
+## Time Sheet (5 Hours in total)
+
+- ca. 1h - Project setup, ESLint, base architecture, and initial custom file-based routing.
+- ca. 45m - Theme concept, design tokens, variables, and custom style hook.
+- ca. 45m - Base reusable components.
+- ca. 1h - API layer, query hook, domain helper functions, and categories UI.
+- ca. 1h - Dynamic category API layer, hook, domain helper functions, and category items UI.
+- ca. 30m - `QueryStateBoundary` implementation.
+- ca. 30m - i18n implementation and refactoring.
+- ca. 1h - Final testing, cleanup, and documentation.
+
+## How To Use
+
+- Open the Start tab and choose a category.
+- Browse category entries loaded from SWAPI.
+- Use back navigation to return to category list.
+- Open the Instructions tab for project overview and setup details.
+- Instructions tab is generated via script from the `README.md` file and is not editable in the app.
+
+## Architecture
+
+- The app is inspired by MVVM and Clean Architecture principles.
+- It separates concerns across `presentation`, `domain`, and `infrastructure` layers.
+- The codebase is split into `core` (shared building blocks) and `features` (feature-specific logic).
+- Feature modules encapsulate their own domain and infrastructure/presentation concerns where applicable.
+
+## Features & Decisions
+
+- Simplified response types for SWAPI API to only include relevant fields for the app.
+- 2 level data structure: categories and entries, with entries nested under categories. No Details screen for category entries, only for individual entry details.
+- Simply designed UI with reusable components and consistent, programmatic styling.
+
+## Tech Showcase
+
+- Expo Router for file-based navigation.
+- TanStack Query for data fetching and caching.
+- Typed API/resource layer under `core/infrastructure`.
+- Reusable presentation atoms, molecules, and templates.
+- Localization via i18next.
+- Import rules and linting via `eslint-config` package.
+- Accessibility optimizations for WCAG 2.1.
+
+## Possible Improvements
+- Unit Tests
+- E2E Tests
+
+## Helpful Scripts
+
+- `npm run start` - Start Expo dev server.
+- `npm run ios` - Start and open iOS target.
+- `npm run android` - Start and open Android target.
+- `npm run web` - Start web target.
+- `npm run lint` - Run lint checks.
+- `npm run check-types` - Run TypeScript checks.

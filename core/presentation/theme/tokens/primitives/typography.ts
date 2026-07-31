@@ -1,3 +1,17 @@
+import { Platform } from "react-native";
+
+const sansFamily = Platform.select({
+  ios: "Helvetica Neue",
+  android: "sans-serif",
+  default: "System",
+});
+
+const monoFamily = Platform.select({
+  ios: "Menlo",
+  android: "monospace",
+  default: "monospace",
+});
+
 export const fontSize = {
   sm: 16,
   md: 18,
@@ -16,34 +30,42 @@ export const lineHeight = {
 
 export const typographyStyle = {
   h1: {
-    fontFamily: "HelveticaNeue-Bold",
+    fontFamily: sansFamily,
     fontSize: fontSize.xxl,
     lineHeight: lineHeight.xxl,
+    fontWeight: "700",
   },
   h2: {
-    fontFamily: "HelveticaNeue-Bold",
+    fontFamily: sansFamily,
     fontSize: fontSize.lg,
     lineHeight: lineHeight.lg,
+    fontWeight: "700",
   },
   h3: {
-    fontFamily: "HelveticaNeue-Bold",
+    fontFamily: sansFamily,
     fontSize: fontSize.md,
     lineHeight: lineHeight.md,
-    fontWeight: "bold",
+    fontWeight: "700",
   },
   copyS: {
-    fontFamily: "HelveticaNeue",
+    fontFamily: sansFamily,
     fontSize: fontSize.sm,
     lineHeight: lineHeight.md,
   },
   copySBold: {
-    fontFamily: "HelveticaNeue-Bold",
+    fontFamily: sansFamily,
     fontSize: fontSize.sm,
     lineHeight: lineHeight.md,
+    fontWeight: "700",
   },
   copyXs: {
-    fontFamily: "HelveticaNeue",
+    fontFamily: sansFamily,
     fontSize: 14,
     lineHeight: lineHeight.sm,
+  },
+  mono: {
+    fontFamily: monoFamily,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.md,
   },
 } as const;

@@ -57,6 +57,10 @@ const useStyles = makeStyle<TextStyles>((theme) => ({
     ...theme.typographyStyle.copyXs,
     color: theme.colors.primary,
   },
+  mono: {
+    ...theme.typographyStyle.mono,
+    color: theme.colors.primary,
+  },
   base: {
     color: theme.colors.primary,
     flexShrink: 1,
