@@ -11,6 +11,7 @@ export const Categories = ({ data }: CategoryListProps) => {
   const styles = useStyle();
   return (
     <FlatList
+      style={styles.container}
       data={data}
       keyExtractor={(item) => item.name}
       renderItem={({ item }) => <CategoryItem name={item.name} />}
@@ -20,7 +21,11 @@ export const Categories = ({ data }: CategoryListProps) => {
 };
 
 const useStyle = makeStyle((theme) => ({
+  container: {
+    flex: 1,
+  },
   list: {
     gap: theme.spacing.m,
+    flexGrow: 1,
   },
 }));

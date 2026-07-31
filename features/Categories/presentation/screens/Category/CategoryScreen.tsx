@@ -6,6 +6,7 @@ import { Stack } from "expo-router";
 import { CategoryItems } from "@/features/Categories/presentation/components/CategoryItems/CategoryItems";
 import { BaseContainer } from "@/core/presentation/components/templates/BaseContainer/BaseContainer";
 import { QueryStateBoundary } from "@/core/presentation/components/templates/QueryStateBoundary/QueryStateBoundary";
+import { getCategoryLabel } from "@/features/Categories/domain/resolveCategoryLabel";
 
 interface CategoryScreenProps {
   category: CategoryKey;
@@ -26,7 +27,7 @@ export const CategoryScreen = ({ category }: CategoryScreenProps) => {
         }}
       />
       <BasePage edges={[]}>
-        <BaseContainer>
+        <BaseContainer hasFlex>
           <QueryStateBoundary
             data={data}
             isLoading={isLoading}
@@ -46,23 +47,3 @@ export const CategoryScreen = ({ category }: CategoryScreenProps) => {
     </>
   );
 };
-
-function getCategoryLabel(
-  category: CategoryKey,
-  t: ReturnType<typeof useAppTranslation>["t"],
-) {
-  switch (category) {
-    case "films":
-      return t(($) => $.categories.labels.films);
-    case "people":
-      return t(($) => $.categories.labels.people);
-    case "planets":
-      return t(($) => $.categories.labels.planets);
-    case "species":
-      return t(($) => $.categories.labels.species);
-    case "vehicles":
-      return t(($) => $.categories.labels.vehicles);
-    case "starships":
-      return t(($) => $.categories.labels.starships);
-  }
-}
