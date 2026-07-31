@@ -14,6 +14,25 @@ module.exports = defineConfig([
       "expo-env.d.ts",
     ],
   },
+
+  // Enforce usage of core hook wrapper for TanStack Query
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@tanstack/react-query",
+              message: "Import from '@/core' instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Allow imports inside core
   // Disallow features imports inside core
   {

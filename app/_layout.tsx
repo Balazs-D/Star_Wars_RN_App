@@ -4,6 +4,7 @@ import { ComponentType, ReactNode } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColorScheme, View } from "react-native";
 import { ThemeProvider } from "@/core/presentation/theme/ThemeProvider";
+import { QueryProvider } from "@/core/presentation/providers/QueryProvider";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -11,6 +12,7 @@ export default function RootLayout() {
   const providers: ComponentType<{ children: ReactNode }>[] = [
     SafeAreaProvider,
     ThemeProvider,
+    QueryProvider,
   ];
 
   const layoutContent = (
