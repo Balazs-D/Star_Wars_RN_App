@@ -29,13 +29,14 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#000",
-          "image": "./assets/sw.png",
+          "image": "./assets/images/sw.png",
           "imageWidth": 76
         }
       ],
       "@react-native-vector-icons/ionicons",
       "expo-font",
-      "expo-localization"
+      "expo-localization",
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,

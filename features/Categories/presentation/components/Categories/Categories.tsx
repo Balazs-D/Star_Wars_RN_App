@@ -23,6 +23,7 @@ export const Categories = ({ data }: CategoryListProps) => {
 const useStyle = makeStyle((theme) => ({
   container: {
     flex: 1,
+    paddingTop: theme.spacing.m,
   },
   list: {
     gap: theme.spacing.m,
