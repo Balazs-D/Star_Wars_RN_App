@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Star_Wars_RN_App",
+    "name": "SWAPI API Showcase App",
     "slug": "Star_Wars_RN_App",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -28,8 +28,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#000",
+          "image": "./assets/sw.png",
           "imageWidth": 76
         }
       ],
