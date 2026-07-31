@@ -1,5 +1,5 @@
-import { View } from "react-native";
+import { CategoryScreen } from "@/features/ContentLists/presentation/screens/CategoryScreen";
 
 export default function StartPage() {
-  return <View></View>;
+  return <CategoryScreen />;
 }
