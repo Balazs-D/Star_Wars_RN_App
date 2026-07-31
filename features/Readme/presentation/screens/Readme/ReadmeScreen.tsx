@@ -5,7 +5,7 @@ import { useReadmeScreenViewModel } from "@/features/Readme/presentation/screens
 
 export const ReadmeScreen = () => {
   const styles = useStyles();
-  const { blocks } = useReadmeScreenViewModel();
+  const { blocks, renderInlineText } = useReadmeScreenViewModel();
 
   return (
     <>
@@ -15,7 +15,7 @@ export const ReadmeScreen = () => {
         if (block.type === "h1") {
           return (
             <BaseHeadline key={key} variant="h1">
-              {block.text}
+              {renderInlineText(block.text)}
             </BaseHeadline>
           );
         }
@@ -23,7 +23,7 @@ export const ReadmeScreen = () => {
         if (block.type === "h2") {
           return (
             <BaseHeadline key={key} variant="h2">
-              {block.text}
+              {renderInlineText(block.text)}
             </BaseHeadline>
           );
         }
@@ -31,7 +31,8 @@ export const ReadmeScreen = () => {
         if (block.type === "li") {
           return (
             <BaseText key={key} style={styles.listItem}>
-              {`- ${block.text}`}
+              {"- "}
+              {renderInlineText(block.text)}
             </BaseText>
           );
         }
@@ -46,7 +47,7 @@ export const ReadmeScreen = () => {
 
         return (
           <BaseText key={key} style={styles.paragraph}>
-            {block.text}
+            {renderInlineText(block.text)}
           </BaseText>
         );
       })}

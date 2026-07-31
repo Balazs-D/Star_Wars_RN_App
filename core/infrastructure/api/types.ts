@@ -7,8 +7,10 @@ export type SwapiRoot = {
   starships: string;
 };
 
-// Shared minimal shape for list views: use this instead of the full SWAPI
-// response/entity types since we only need a display label and a stable key.
+// Minimal shared shape for list views. We use this instead of full SWAPI
+// entity types because the UI only needs a display label and a stable key.
+// In a production project, each resource would ideally have its own detailed
+// response type, e.g. Film, Person, Planet, Species, Vehicle, and Starship.
 export type SwapiListItem = {
   name?: string;
   title?: string;
