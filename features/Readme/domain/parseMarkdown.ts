@@ -9,7 +9,11 @@ export const parseMarkdown = (markdown: string): MarkdownBlock[] => {
 
   const flushCodeBlock = () => {
     if (codeLines.length > 0) {
-      blocks.push({ type: "code", text: codeLines.join("\n") });
+      blocks.push({
+        type: "code",
+        text: codeLines.join("\n"),
+      });
+
       codeLines = [];
     }
   };
@@ -21,10 +25,9 @@ export const parseMarkdown = (markdown: string): MarkdownBlock[] => {
     if (trimmed.startsWith("```")) {
       if (inCodeBlock) {
         flushCodeBlock();
-        inCodeBlock = false;
-      } else {
-        inCodeBlock = true;
       }
+
+      inCodeBlock = !inCodeBlock;
       continue;
     }
 
@@ -38,17 +41,26 @@ export const parseMarkdown = (markdown: string): MarkdownBlock[] => {
     }
 
     if (trimmed.startsWith("# ")) {
-      blocks.push({ type: "h1", text: trimmed.slice(2).trim() });
+      blocks.push({
+        type: "h1",
+        text: trimmed.slice(2).trim(),
+      });
       continue;
     }
 
     if (trimmed.startsWith("## ")) {
-      blocks.push({ type: "h2", text: trimmed.slice(3).trim() });
+      blocks.push({
+        type: "h2",
+        text: trimmed.slice(3).trim(),
+      });
       continue;
     }
 
     if (trimmed.startsWith("- ")) {
-      blocks.push({ type: "li", text: trimmed.slice(2).trim() });
+      blocks.push({
+        type: "li",
+        text: trimmed.slice(2).trim(),
+      });
       continue;
     }
 
@@ -59,5 +71,6 @@ export const parseMarkdown = (markdown: string): MarkdownBlock[] => {
   }
 
   flushCodeBlock();
+
   return blocks;
 };
