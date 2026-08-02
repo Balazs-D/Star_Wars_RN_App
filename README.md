@@ -44,14 +44,14 @@ This decision was made to ensure stable API access and efficient delivery within
 
 ## Time Sheet
 
-- **ca. 1h** – Project setup, ESLint, base architecture, and initial file-based routing.
+- **ca. 45m** – Project setup, ESLint, base architecture, and initial file-based routing.
 - **ca. 45m** – Theme concept, design tokens, variables, and custom styling utilities.
 - **ca. 45m** – Base reusable components.
-- **ca. 1h** – API layer, query hook, domain helpers, and categories UI.
-- **ca. 1h** – Dynamic category API layer, query hook, domain helpers, and category entries UI.
+- **ca. 60m** – API layer, query hook, domain helpers, and categories UI.
+- **ca. 60m** – Dynamic category API layer, query hook, domain helpers, and category entries UI.
 - **ca. 30m** – `QueryStateBoundary` implementation.
 - **ca. 30m** – i18n implementation and refactoring.
-- **ca. 1h** – Final testing, cleanup, SDK downgrade, and documentation.
+- **ca. 90m** – Final testing, cleanup, SDK downgrade, and documentation.
 
 ## How To Use
 
