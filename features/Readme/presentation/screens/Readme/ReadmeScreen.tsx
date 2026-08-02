@@ -5,7 +5,20 @@ import { useReadmeScreenViewModel } from "@/features/Readme/presentation/screens
 
 export const ReadmeScreen = () => {
   const styles = useStyles();
-  const { blocks, renderInlineText } = useReadmeScreenViewModel();
+  const { blocks, renderInlineParts } = useReadmeScreenViewModel();
+
+  const renderInlineContent = (text: string) => {
+    return renderInlineParts(text).map((part, index) => {
+      if (part.type === "bold") {
+        return (
+          <BaseText key={index} variant="copySBold">
+            {part.text}
+          </BaseText>
+        );
+      }
+      return part.text;
+    });
+  };
 
   return (
     <>
@@ -15,7 +28,7 @@ export const ReadmeScreen = () => {
         if (block.type === "h1") {
           return (
             <BaseHeadline key={key} variant="h1">
-              {renderInlineText(block.text)}
+              {renderInlineContent(block.text)}
             </BaseHeadline>
           );
         }
@@ -23,7 +36,7 @@ export const ReadmeScreen = () => {
         if (block.type === "h2") {
           return (
             <BaseHeadline key={key} variant="h2">
-              {renderInlineText(block.text)}
+              {renderInlineContent(block.text)}
             </BaseHeadline>
           );
         }
@@ -32,7 +45,7 @@ export const ReadmeScreen = () => {
           return (
             <BaseText key={key} style={styles.listItem}>
               {"- "}
-              {renderInlineText(block.text)}
+              {renderInlineContent(block.text)}
             </BaseText>
           );
         }
@@ -47,7 +60,7 @@ export const ReadmeScreen = () => {
 
         return (
           <BaseText key={key} style={styles.paragraph}>
-            {renderInlineText(block.text)}
+            {renderInlineContent(block.text)}
           </BaseText>
         );
       })}
