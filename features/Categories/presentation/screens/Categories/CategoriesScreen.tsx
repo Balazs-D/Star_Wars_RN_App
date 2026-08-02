@@ -1,7 +1,7 @@
 import { BasePage } from "@/core/presentation/components/templates/BasePage/BasePage";
 import { BaseContainer } from "@/core/presentation/components/templates/BaseContainer/BaseContainer";
 import { useAppTranslation } from "@/core/presentation/hooks/useAppTranslation";
-import { Categories } from "@/features/Categories/presentation/components/Categories/Categories";
+import { CategoryList } from "@/features/Categories/presentation/components/CategoryList/CategoryList";
 import { useCategoriesScreenViewModel } from "@/features/Categories/presentation/screens/Categories/useCategoriesScreenViewModel";
 import { QueryStateBoundary } from "@/core/presentation/components/templates/QueryStateBoundary/QueryStateBoundary";
 import { PageContentStatic } from "@/core/presentation/components/templates/PageContentStatic/PageContentStatic";
@@ -25,7 +25,7 @@ export const CategoriesScreen = () => {
           )}
         >
           <BaseContainer hasFlex>
-            <Categories data={data ?? []} />
+            <CategoryList data={data ?? []} />
           </BaseContainer>
         </QueryStateBoundary>
       </PageContentStatic>
